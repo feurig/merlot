@@ -58,6 +58,36 @@ x = 0
 # Load default font.
 font = ImageFont.load_default()
 
+def update_clock(i: Image):
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, width, height), outline=0, fill=0)
+    t=datetime.now()
+    center=((bottom-top)/2)+padding
+    linefill=(255, 0, 0, 255)
+    eyefill=(255, 255, 255, 255)
+    ballfill=(20, 120, 255, 255)
+    h=t.hour
+    m=t.minute
+    ml = (center - padding) * 0.6 #fix later
+    hl = (center - padding) * 0.4
+    a = 90.0 - (m / 60.0) * 360.0
+    r = a * math.pi / 180.0
+    mx = int(math.cos(r) * ml)
+    my = -int(math.sin(r) * ml)
+    
+    a = 90.0 - ((h + (m/60) )/ 12.0) * 360.0
+    r = a * math.pi / 180.0
+    hx = int(math.cos(r) * hl)
+    hy = -int(math.sin(r) * hl)
+ 
+    print(h, ":" ,m)
+    draw.ellipse((top, top+center/2, bottom, bottom-center/2), fill = eyefill, outline =0, width=1)
+    draw.ellipse((top+center/2, top+center/2, bottom-center/2, bottom-center/2), fill = ballfill, outline=0, width=1)
+    draw.line([center,center,center+mx,center+my], fill=linefill, width=4)
+    draw.line([center,center,center+hx,center+hy], fill=linefill, width=6)
+    draw.ellipse((top+center*.75, top+center*.75, bottom-center*.75, bottom-center*.75), fill=(0,0,0,125), outline=ballfill, width=1)
+
+
 def draw_clock(t: datetime):
     center=((bottom-top)/2)+padding
     linefill=(100, 75, 0, 128)
@@ -83,8 +113,7 @@ def draw_clock(t: datetime):
 
 while True:
     try:
-        thetime=datetime.now()
-        draw_clock(thetime)
+        update_clock(image)
         display.image(image)
         #display.show()
         time.sleep(1.0)
