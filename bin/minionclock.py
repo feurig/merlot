@@ -48,7 +48,7 @@ draw = ImageDraw.Draw(image)
 draw.rectangle((0, 0, width, height), outline=0, fill=0)
 
 # Define some constants to allow easy resizing of shapes.
-padding = +10
+padding = +30
 top = padding
 bottom = height - padding
 # Move left to right keeping track of the current x position for drawing shapes.
@@ -81,7 +81,7 @@ def update_clock(i: Image):
     hy = -int(math.sin(r) * hl)
  
     print(h, ":" ,m)
-    draw.ellipse((top, top+center/2, bottom, bottom-center/2), fill = eyefill, outline =0, width=1)
+    draw.ellipse((top-padding, top+center*.5, bottom+padding, bottom-center*.5), fill = eyefill, outline =0, width=1)
     draw.ellipse((top+center/2, top+center/2, bottom-center/2, bottom-center/2), fill = ballfill, outline=0, width=1)
     draw.line([center,center,center+mx,center+my], fill=linefill, width=4)
     draw.line([center,center,center+hx,center+hy], fill=linefill, width=6)
