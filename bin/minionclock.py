@@ -59,8 +59,14 @@ x = 0
 font = ImageFont.load_default()
 
 def update_clock(i: Image):
+    padding = +20
+    h=image.height
+    w=image.width
+    top = padding
+    bottom = h - padding
     draw = ImageDraw.Draw(image)
-    draw.rectangle((0, 0, width, height), outline=0, fill=0)
+   
+    draw.rectangle((0, 0, w, h), outline=0, fill=0)
     t=datetime.now()
     center=((bottom-top)/2)+padding
     linefill=(255, 0, 0, 255)
@@ -68,8 +74,8 @@ def update_clock(i: Image):
     ballfill=(20, 120, 255, 255)
     h=t.hour
     m=t.minute
-    ml = (center - padding) * 0.6 #fix later
-    hl = (center - padding) * 0.4
+    ml = 35 #fix later
+    hl = 25
     a = 90.0 - (m / 60.0) * 360.0
     r = a * math.pi / 180.0
     mx = int(math.cos(r) * ml)
@@ -81,12 +87,12 @@ def update_clock(i: Image):
     hy = -int(math.sin(r) * hl)
  
     print(h, ":" ,m)
-    draw.ellipse((top-padding, top+center*.5, bottom+padding, bottom-center*.5), fill = eyefill, outline =0, width=1)
-    draw.ellipse((top+center/2, top+center/2, bottom-center/2, bottom-center/2), fill = ballfill, outline=0, width=1)
-    draw.line([center,center,center+mx,center+my], fill=linefill, width=4)
-    draw.line([center,center,center+hx,center+hy], fill=linefill, width=6)
+    draw.ellipse((top, top+center*.6, bottom, bottom-center*.6), fill = eyefill, outline =0, width=1)
+    #draw.ellipse((top, top+center/2, bottom, bottom-center/2), fill = eyefill, outline =0, width=1)
+    draw.ellipse((top+center*.6, top+center*.6, bottom-center*.6, bottom-center*.6), fill = ballfill, outline=0, width=1)
+    draw.line([center,center,center+mx,center+my], fill=linefill, width=3)
+    draw.line([center,center,center+hx,center+hy], fill=linefill, width=5)
     draw.ellipse((top+center*.75, top+center*.75, bottom-center*.75, bottom-center*.75), fill=(0,0,0,125), outline=ballfill, width=1)
-
 
 def draw_clock(t: datetime):
     center=((bottom-top)/2)+padding
