@@ -88,7 +88,7 @@ def update_clock(i: Image):
     draw.ellipse((top+center*.6, top+center*.6, bottom-center*.6, bottom-center*.6), fill = ballfill, outline=0, width=1)
     draw.line([center,center,center+mx,center+my], fill=linefill, width=3)
     draw.line([center,center,center+hx,center+hy], fill=linefill, width=5)
-    draw.ellipse((top+center*.75, top+center*.75, bottom-center*.75, bottom-center*.75), fill=(0,0,0,125), outline=ballfill, width=1)
+    draw.ellipse((top+center*.75, top+center*.75, bottom-center*.75, bottom-center*.75), fill=(0,0,0,25), outline=ballfill, width=0)
     
 plt.ion()
 
